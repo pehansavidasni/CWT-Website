@@ -165,6 +165,92 @@ body:has(.product-dialog[open]){overflow:hidden;}
 .nav{grid-template-columns:1fr auto;min-height:calc(43px + 2 * clamp(20px,2.5vw,40px))}.nav .links{font-size:16px}.nav .contact-link{font-size:15px}
 @media(max-width:1120px){.nav .links{font-size:15px}}
 @media(max-width:800px){.nav{min-height:73px}.nav .links{font-size:16px}}
+
+/* Mobile / tablet layout only. Preserve the original desktop design and assets. */
+@media (max-width:900px), (max-width:1024px) and (orientation:portrait) {
+  html { -webkit-text-size-adjust:100%; }
+  .hero { min-height:0; background:linear-gradient(160deg,#14334c,#071b2b); }
+  .hero .nav { order:0; display:block; min-height:64px; padding:10px 18px; background:#10283e; }
+  .nav .nav-right { width:100%; display:flex; justify-content:space-between; gap:12px; }
+  .nav .nav-right .contact-link { display:inline-flex; align-items:center; min-height:44px; padding:8px 15px; font-size:15px; }
+  .nav .nav-right .plain:not(.menu) { display:none; }
+  .nav .menu { display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; border:1px solid #ffffff45; border-radius:5px; }
+  .nav .links { display:none; }
+  .nav .links.open { display:flex; flex-direction:column; align-items:stretch; position:absolute; top:100%; left:10px; right:10px; padding:10px 18px; gap:2px; background:#102c40fa; border:1px solid #ffffff40; border-radius:0 0 8px 8px; box-shadow:0 12px 25px #0005; max-height:calc(100dvh - 78px); overflow-y:auto; white-space:normal; }
+  .nav .links.open a { display:flex; align-items:center; min-height:44px; padding:10px 0; font-size:16px; }
+  .nav .contact-mobile-nav { display:block!important; }
+  /* Show the entire original hero artwork, including the CWT logo and both AC units. */
+  .hero .scene { position:relative; order:1; inset:auto; z-index:0; flex:none; width:100%; aspect-ratio:1672/941; background-size:contain; background-position:center; transform:none; animation:mobileHeroGlow 22s ease-in-out infinite alternate; }
+  .hero .grade,.hero .air { display:none; }
+  .hero .bottom { order:2; margin:0; display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:end; gap:12px; padding:28px clamp(18px,5vw,36px) 30px; }
+  .hero .edition { display:none; }
+  .hero .copy { min-width:0; max-width:none; }
+  .hero .copy h1 { font-size:clamp(42px,10.5vw,85px); line-height:.94; margin-bottom:16px; }
+  .hero .eyebrow { font-size:10px; letter-spacing:1.6px; line-height:1.55; margin-bottom:12px; }
+  .hero .eyebrow:before { flex:none; width:20px; }
+  .hero .description { font-size:14px; line-height:1.65; max-width:490px; margin-bottom:18px; }
+  .hero .cta { min-height:44px; font-size:13px; padding:10px 14px; gap:8px; max-width:100%; }
+  .hero .side { gap:0; }
+  .hero .side small { display:none; }
+  .hero .motion { width:44px; height:44px; }
+  .scroll-enabled .hero .bottom { translate:none; }
+  .collection-head > *, .product-grid > *, .brand-grid > *, .service-benefits > *, .about-layout > *, .about-values > *, .contact-layout > *, .footer-grid > * { min-width:0; }
+  .about-art { width:100%; max-width:100%; }
+  .about-logo-panel img { min-width:0; min-height:0; }
+  .product-search input { min-width:0; }
+  .contact-actions { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .contact-number-main > div { min-width:0; }
+  .contact-actions a { gap:6px; }
+  .product-dialog { max-width:calc(100% - 20px); }
+}
+@keyframes mobileHeroGlow { from { filter:brightness(1); } to { filter:brightness(1.045); } }
+@media(max-width:480px) {
+  .collection h2 { font-size:clamp(37px,11vw,51px); }
+  .collection-end { flex-wrap:wrap; }
+  .brand-showcase { padding-inline:18px; }
+  .about-art { min-height:0; aspect-ratio:1.25; }
+  .about-art-label { letter-spacing:.06em; gap:5px; }
+  .service-payment { flex-wrap:wrap; gap:8px; }
+  .contact-inner,.footer-inner { padding-inline:18px; }
+  .contact-number h3 { font-size:clamp(17px,5vw,22px); }
+  .contact-actions a { font-size:12px; }
+}
+@media(max-width:350px) {
+  .hero .bottom { padding-inline:16px; gap:8px; }
+  .hero .copy h1 { font-size:42px; }
+  .hero .description { font-size:13px; }
+  .hero .cta { font-size:12px; }
+  .hero .motion { width:40px; height:40px; }
+  .contact-actions { grid-template-columns:1fr; }
+}
+
+
+/* Full original image on phones and narrow browser windows; desktop is unchanged. */
+.mobile-hero-image { display:none; }
+@media (max-width:1024px) {
+  .hero { min-height:0; height:auto; display:flex; flex-direction:column; }
+  .hero .nav { order:0; display:block; min-height:64px; padding:10px 18px; background:#10283e; }
+  .hero .nav .nav-right { width:100%; display:flex; justify-content:space-between; gap:12px; }
+  .hero .nav .nav-right .contact-link { display:inline-flex; align-items:center; min-height:44px; padding:8px 15px; font-size:15px; }
+  .hero .nav .nav-right .plain:not(.menu) { display:none; }
+  .hero .nav .menu { display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; border:1px solid #ffffff45; border-radius:5px; }
+  .hero .nav .links { display:none; }
+  .hero .nav .links.open { display:flex; flex-direction:column; align-items:stretch; position:absolute; top:100%; left:10px; right:10px; padding:10px 18px; gap:2px; background:#102c40fa; border:1px solid #ffffff40; border-radius:0 0 8px 8px; box-shadow:0 12px 25px #0005; max-height:calc(100dvh - 78px); overflow-y:auto; white-space:normal; }
+  .hero .nav .links.open a { display:flex; align-items:center; min-height:44px; padding:10px 0; font-size:16px; }
+  .hero .nav .contact-mobile-nav { display:block!important; }
+  .hero .scene { position:relative; inset:auto; order:1; z-index:0; width:100%; height:auto; aspect-ratio:auto; flex:0 0 auto; background:none; transform:none; animation:mobileHeroGlow 22s ease-in-out infinite alternate; }
+  .hero .mobile-hero-image { display:block; width:100%; max-width:100%; height:auto; object-fit:contain; }
+  .hero .grade,.hero .air { display:none; }
+  .hero .bottom { order:2; margin:0; display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:end; gap:12px; padding:24px clamp(16px,5vw,36px) 28px; translate:none; }
+  .hero .edition,.hero .side small { display:none; }
+  .hero .copy { min-width:0; max-width:none; }
+  .hero .copy h1 { font-size:clamp(42px,10vw,76px); line-height:.94; margin-bottom:16px; }
+  .hero .description { font-size:14px; line-height:1.65; max-width:490px; margin-bottom:18px; }
+  .hero .cta { min-height:44px; font-size:13px; padding:10px 14px; gap:8px; max-width:100%; }
+  .hero .motion { width:40px; height:40px; }
+}
+@media(max-width:350px){.hero .bottom{gap:8px}.hero .copy h1{font-size:40px}.hero .cta{font-size:12px;gap:5px;padding-inline:10px}}
+
 </style>
 </head><body>
 <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -172,7 +258,7 @@ body:has(.product-dialog[open]){overflow:hidden;}
 <symbol id="snow" viewbox="0 0 24 24"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 3 3-3M9 20l3-3 3 3M4 10l4-1-1-4M20 14l-4 1 1 4M4 14l4 1-1 4M20 10l-4-1 1-4"></path></symbol>
 <symbol id="arrow" viewbox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"></path></symbol><symbol id="menu" viewbox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"></path></symbol><symbol id="close" viewbox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"></path></symbol><symbol id="pause" viewbox="0 0 24 24"><path d="M9 5v14M15 5v14"></path></symbol><symbol id="play" viewbox="0 0 24 24"><path d="m8 5 12 7-12 7z"></path></symbol>
 </defs></svg>
-<main class="frame" id="home"><section aria-labelledby="headline" class="hero"><div aria-label="Illustration of a modern living room with air conditioning and blue cooling airflow" class="scene" role="img"></div><div class="grade"></div><div aria-hidden="true" class="air"></div>
+<main class="frame" id="home"><section aria-labelledby="headline" class="hero"><div aria-label="Illustration of a modern living room with air conditioning and blue cooling airflow" class="scene" role="img"><img class="mobile-hero-image" src="assets/hero-background.webp" width="1672" height="941" alt="" aria-hidden="true" fetchpriority="high"/></div><div class="grade"></div><div aria-hidden="true" class="air"></div>
 <header class="nav"><nav aria-label="Main navigation" class="links" id="navigation"><a aria-current="page" href="#home">Home</a><a href="#products">AC Products</a><a href="#brands">Brands</a><a href="#services">Services</a><a href="#about">About</a><a class="contact-mobile-nav" href="#contact">Contact Us</a></nav><div class="nav-right"><button aria-label="Contact our team" class="plain" data-page="Contact Us"><svg class="icon"><use href="#phone"></use></svg></button><button class="contact-link" data-page="Contact Us">Contact Us</button><button aria-controls="navigation" aria-expanded="false" aria-label="Open menu" class="plain menu"><svg class="icon"><use href="#menu"></use></svg></button></div></header>
 <div class="bottom"><aside class="edition"><div class="label">Discover a better way<br/>to feel at home.</div><h2>THE COOLING EDIT</h2><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width=".65" viewbox="0 0 160 86"><rect height="27" rx="6" width="142" x="9" y="10"></rect><path d="M12 29h136M28 31h104M128 19h12"></path><g opacity=".8"><path d="M30 38Q27 62 5 76M45 38Q38 62 24 81M58 38Q53 65 44 81M72 38Q69 62 66 81M86 38Q88 62 88 81M100 38Q105 62 110 81M114 38Q122 61 134 81M128 38Q136 61 153 76" stroke-dasharray="2 2"></path></g></svg><p>Air conditioning for<br/>modern spaces.</p><div class="foot">Home · Business</div></aside><div class="copy"><p class="eyebrow">Your trusted cooling partner</p><h1 id="headline"><span>Comfort.</span><span>Cooling.</span><span>Redefined.</span></h1><p class="description">Discover air conditioning solutions for your home and business. Experience a new level of everyday comfort.</p><a class="cta" href="#products">Explore AC Products <svg class="icon"><use href="#arrow"></use></svg></a></div><div class="side"><small>THE ART OF COOLING</small><button aria-label="Pause background animation" aria-pressed="false" class="motion"><svg class="icon"><use href="#pause"></use></svg></button></div></div></section>
 <section aria-labelledby="collection-title" class="collection" id="products">
